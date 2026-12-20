@@ -1,7 +1,7 @@
-import { lessons, importPack } from './storage.js';
+import { lessons } from './storage.js';
 const mobile = matchMedia('(max-width:980px)');
 const progress = document.querySelector('#progress');
-const packs = document.querySelector('#packs');
+
 const installed = new Set();
 let audioURL;
 function closeNav() {
@@ -577,11 +577,6 @@ function setControlsEnabled(enabled) {
 async function loadTrack(trackKey) {
   const meta = state.trackByKey.get(trackKey);
   if (!meta) return;
-  if (!installed.has(trackKey)) {
-    const name = meta.date ? meta.series + '-' + meta.date.slice(0,4) : 'IELTS-' + meta.group.match(/\d+/)[0];
-    progress.textContent = '请先导入 ' + name + '.listen';
-    return;
-  }
   if (mobile.matches) closeNav();
 
   const mySeq = ++state.loadSeq;
@@ -604,9 +599,29 @@ async function loadTrack(trackKey) {
   state.loadController = controller;
 
   try {
-    const record = await lessons('get', trackKey);
+    let record = await lessons('get', trackKey).catch(() => null);
+    if (!record && mySeq === state.loadSeq) {
+      const read = async path => {
+        const response = await fetch('./assets/' + path, {signal: controller.signal});
+        if (response.status !== 200) throw Error('请联网后重试');
+        return response;
+      };
+      const [audio, words] = await Promise.all([
+        read(meta.paths.audio).then(response => response.arrayBuffer()),
+        read(meta.paths.words).then(response => response.json()),
+      ]);
+      if (mySeq !== state.loadSeq) return;
+      record = {audio, docs: {words}};
+      lessons('put', record, trackKey).then(() => {
+        installed.add(trackKey);
+        progress.textContent = `本机已缓存 ${installed.size} 期`;
+        showResults(false);
+      }).catch(() => {
+        progress.textContent = '缓存失败，请检查本机剩余空间';
+      });
+    }
     if (mySeq !== state.loadSeq) return;
-    if (!record) throw Error('请重新导入听力包');
+
     const {words: wordsDoc, subtitles: subs = [], translations = []} = record.docs;
     audioURL = URL.createObjectURL(new Blob([record.audio], {type:'audio/mpeg'}));
     const zh = new Map(translations.map(row => [row.id, row.text]));
@@ -641,7 +656,12 @@ async function loadTrack(trackKey) {
   } catch (err) {
     if (err && err.name === 'AbortError') return;
     if (mySeq !== state.loadSeq) return;
-    els.transcriptList.innerHTML = `<div class="error-state">加载 ${trackKey} 失败：${err.message}</div>`;
+    els.transcriptList.textContent = '本期加载失败，请联网后重试。';
+    const retry = document.createElement('button');
+    retry.className = 'ctrl-btn';
+    retry.textContent = '重试';
+    retry.onclick = () => loadTrack(trackKey);
+    els.transcriptList.append(retry);
     els.trackMeta.textContent = `${meta.context} · 加载失败`;
   }
 }
@@ -657,7 +677,7 @@ const search = document.querySelector('#search');
 const mark = document.querySelector('#mark');
 const listened = new Set(JSON.parse(localStorage.getItem('english-listened') || '[]'));
 const ielts = '剑桥雅思';
-const sources = ['6 Minute English', 'Real Easy English', ielts];
+const sources = ['Real Easy English', '6 Minute English'];
 
 function normalize(value) {
   return value.toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]/g, '');
@@ -733,7 +753,7 @@ function selectSeries(value) {
 function renderCatalog(catalog, episodes) {
   const items = [];
   for (const source of sources) {
-    const list = episodes.filter(ep => ep.series === source).sort((a,b) => b.date.localeCompare(a.date));
+    const list = episodes.filter(ep => ep.series === source).sort((a,b) => a.date.localeCompare(b.date));
     for (const ep of list) {
       items.push({ ...ep, label: ep.title, group: ep.date.slice(0,4),
         context: source + ' · ' + ep.date, heading: source + ' · ' + ep.date.slice(0,7) });
@@ -944,9 +964,12 @@ async function init() {
   try {
     const response = await fetch('./library.json');
     const [catalog, episodes] = await response.json();
-    for (const id of await lessons('getAllKeys')) installed.add(id);
-    progress.textContent = `本机已导入 ${installed.size} 期`;
-    statusFilter.add(new Option('已导入','offline'));
+    const cached = new Set(await lessons('getAllKeys').catch(() => []));
+    for (const episode of episodes) {
+      if (cached.has(episode.track)) installed.add(episode.track);
+    }
+    progress.textContent = `本机已缓存 ${installed.size} 期`;
+    statusFilter.add(new Option('已缓存','offline'));
     if (!mobile.matches) els.toggleSidebarBtn.click();
     renderCatalog(catalog, episodes);
   } catch (err) {
@@ -954,28 +977,4 @@ async function init() {
   }
 }
 
-packs.onchange = async () => {
-  if (!packs.files.length) return;
-  els.app.classList.remove('sidebar-collapsed');
-  els.toggleSidebarBtn.setAttribute('aria-expanded','true');
-  packs.disabled = true;
-  try {
-    for (const file of packs.files) {
-      await importPack(file, state.trackByKey, id => {
-        installed.add(id);
-        progress.textContent = `正在导入 ${file.name} · 已有 ${installed.size} 期`;
-      });
-    }
-    progress.textContent = `导入完成 · 本机共 ${installed.size} 期`;
-    search.value = '';
-    statusFilter.value = 'offline';
-    selectSeries('');
-  } catch (error) {
-    progress.textContent = '导入中断，可重新选择文件续传。' + error.message;
-    showResults();
-  } finally {
-    packs.value = '';
-    packs.disabled = false;
-  }
-};
 init();

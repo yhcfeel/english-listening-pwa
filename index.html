@@ -21,9 +21,8 @@
         <span id="catalogCount" class="catalog-count"></span><button id="closeNav" class="ctrl-btn">返回</button>
       </div>
       <div class="filters">
-        <label class="import">导入听力包<input type="file" id="packs" multiple hidden></label>
         <div role="status" id="progress"></div>
-        <input id="search" type="search" placeholder="搜标题、日期或 IELTS14 T2 S1" aria-label="搜索当前范围" />
+        <input id="search" type="search" placeholder="搜索节目、标题或日期" aria-label="搜索当前范围" />
         <select id="series" aria-label="节目"><option value="">全部节目</option></select>
         <div class="filter-row">
           <select id="group" aria-label="年份或册数"></select>
@@ -47,7 +46,7 @@
           </button>
           <div class="track-heading">
             <h1 id="trackTitle" class="track-title">英语精听</h1>
-            <span id="trackMeta" class="track-meta">BBC Learning English  ·  剑桥雅思 10–20</span>
+            <span id="trackMeta" class="track-meta">BBC Learning English</span>
           </div>
         </div>
         <div class="topbar-right">
@@ -61,8 +60,8 @@
         <div id="transcriptList" class="transcript-list" role="list">
           <div class="empty-state">
             <p class="empty-title">选择节目，开始精听</p>
-            <p class="empty-desc">首次使用请先导入 .listen 听力包。已导入的节目可离线播放。</p>
-            <label class="import" for="packs" style="max-width:390px;margin:0 auto 16px">导入听力包</label><div id="choices"></div>
+            <p class="empty-desc">点选单集自动缓存，带 ↓ 的节目可离线播放。</p>
+            <div id="choices"></div>
             <div class="shortcut-grid" aria-label="快捷键一览">
               <div class="shortcut-chip"><kbd>Space</kbd><span>播放 / 暂停</span></div>
               <div class="shortcut-chip"><kbd>←</kbd><span>上一句</span></div>
