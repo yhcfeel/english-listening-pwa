@@ -5,7 +5,7 @@ from pathlib import Path
 
 source = Path('/Applications/英语精听.app/Contents/Resources/assets')
 site = Path(__file__).resolve().parent
-selection = [('Real Easy English', 6, 25), ('6 Minute English', 1, 5)]
+selection = [('Real Easy English', 20, 45), ('6 Minute English', 1, 5)]
 episodes = json.loads((source/'bbc.json').read_bytes())
 chosen = []
 for series, first, last in selection:

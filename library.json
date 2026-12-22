@@ -4,160 +4,6 @@
   },
   [
     {
-      "track": "easy-2024-06-07",
-      "series": "Real Easy English",
-      "date": "2024-06-07",
-      "title": "Talking about routines",
-      "duration": 339.312,
-      "paths": {
-        "audio": "bbc/easy-2024-06-07.mp3",
-        "words": "bbc/easy-2024-06-07.json"
-      }
-    },
-    {
-      "track": "easy-2024-06-14",
-      "series": "Real Easy English",
-      "date": "2024-06-14",
-      "title": "Talking about exercise",
-      "duration": 318.72,
-      "paths": {
-        "audio": "bbc/easy-2024-06-14.mp3",
-        "words": "bbc/easy-2024-06-14.json"
-      }
-    },
-    {
-      "track": "easy-2024-06-21",
-      "series": "Real Easy English",
-      "date": "2024-06-21",
-      "title": "Talking about social media",
-      "duration": 321.792,
-      "paths": {
-        "audio": "bbc/easy-2024-06-21.mp3",
-        "words": "bbc/easy-2024-06-21.json"
-      }
-    },
-    {
-      "track": "easy-2024-06-28",
-      "series": "Real Easy English",
-      "date": "2024-06-28",
-      "title": "Talking about travel",
-      "duration": 299.928,
-      "paths": {
-        "audio": "bbc/easy-2024-06-28.mp3",
-        "words": "bbc/easy-2024-06-28.json"
-      }
-    },
-    {
-      "track": "easy-2024-07-05",
-      "series": "Real Easy English",
-      "date": "2024-07-05",
-      "title": "Talking about the news",
-      "duration": 355.152,
-      "paths": {
-        "audio": "bbc/easy-2024-07-05.mp3",
-        "words": "bbc/easy-2024-07-05.json"
-      }
-    },
-    {
-      "track": "easy-2024-07-19",
-      "series": "Real Easy English",
-      "date": "2024-07-19",
-      "title": "Talking about sleep",
-      "duration": 328.824,
-      "paths": {
-        "audio": "bbc/easy-2024-07-19.mp3",
-        "words": "bbc/easy-2024-07-19.json"
-      }
-    },
-    {
-      "track": "easy-2024-07-26",
-      "series": "Real Easy English",
-      "date": "2024-07-26",
-      "title": "Talking about films",
-      "duration": 326.736,
-      "paths": {
-        "audio": "bbc/easy-2024-07-26.mp3",
-        "words": "bbc/easy-2024-07-26.json"
-      }
-    },
-    {
-      "track": "easy-2024-08-02",
-      "series": "Real Easy English",
-      "date": "2024-08-02",
-      "title": "Talking about pets",
-      "duration": 292.152,
-      "paths": {
-        "audio": "bbc/easy-2024-08-02.mp3",
-        "words": "bbc/easy-2024-08-02.json"
-      }
-    },
-    {
-      "track": "easy-2024-08-09",
-      "series": "Real Easy English",
-      "date": "2024-08-09",
-      "title": "Talking about school",
-      "duration": 328.56,
-      "paths": {
-        "audio": "bbc/easy-2024-08-09.mp3",
-        "words": "bbc/easy-2024-08-09.json"
-      }
-    },
-    {
-      "track": "easy-2024-08-16",
-      "series": "Real Easy English",
-      "date": "2024-08-16",
-      "title": "Talking about weekend plans",
-      "duration": 288.168,
-      "paths": {
-        "audio": "bbc/easy-2024-08-16.mp3",
-        "words": "bbc/easy-2024-08-16.json"
-      }
-    },
-    {
-      "track": "easy-2024-08-23",
-      "series": "Real Easy English",
-      "date": "2024-08-23",
-      "title": "Talking about the environment",
-      "duration": 347.28,
-      "paths": {
-        "audio": "bbc/easy-2024-08-23.mp3",
-        "words": "bbc/easy-2024-08-23.json"
-      }
-    },
-    {
-      "track": "easy-2024-08-30",
-      "series": "Real Easy English",
-      "date": "2024-08-30",
-      "title": "Talking about yourself",
-      "duration": 345.024,
-      "paths": {
-        "audio": "bbc/easy-2024-08-30.mp3",
-        "words": "bbc/easy-2024-08-30.json"
-      }
-    },
-    {
-      "track": "easy-2024-09-06",
-      "series": "Real Easy English",
-      "date": "2024-09-06",
-      "title": "Talking about the weather",
-      "duration": 337.296,
-      "paths": {
-        "audio": "bbc/easy-2024-09-06.mp3",
-        "words": "bbc/easy-2024-09-06.json"
-      }
-    },
-    {
-      "track": "easy-2024-09-13",
-      "series": "Real Easy English",
-      "date": "2024-09-13",
-      "title": "Talking about cooking",
-      "duration": 296.952,
-      "paths": {
-        "audio": "bbc/easy-2024-09-13.mp3",
-        "words": "bbc/easy-2024-09-13.json"
-      }
-    },
-    {
       "track": "easy-2024-09-20",
       "series": "Real Easy English",
       "date": "2024-09-20",
@@ -221,6 +67,226 @@
       "paths": {
         "audio": "bbc/easy-2024-11-08.mp3",
         "words": "bbc/easy-2024-11-08.json"
+      }
+    },
+    {
+      "track": "easy-2024-11-15",
+      "series": "Real Easy English",
+      "date": "2024-11-15",
+      "title": "Talking about technology",
+      "duration": 287.496,
+      "paths": {
+        "audio": "bbc/easy-2024-11-15.mp3",
+        "words": "bbc/easy-2024-11-15.json"
+      }
+    },
+    {
+      "track": "easy-2024-11-22",
+      "series": "Real Easy English",
+      "date": "2024-11-22",
+      "title": "Talking about hobbies",
+      "duration": 324.84,
+      "paths": {
+        "audio": "bbc/easy-2024-11-22.mp3",
+        "words": "bbc/easy-2024-11-22.json"
+      }
+    },
+    {
+      "track": "easy-2024-11-29",
+      "series": "Real Easy English",
+      "date": "2024-11-29",
+      "title": "Talking about health",
+      "duration": 306.6,
+      "paths": {
+        "audio": "bbc/easy-2024-11-29.mp3",
+        "words": "bbc/easy-2024-11-29.json"
+      }
+    },
+    {
+      "track": "easy-2024-12-06",
+      "series": "Real Easy English",
+      "date": "2024-12-06",
+      "title": "Talking about future plans",
+      "duration": 303.912,
+      "paths": {
+        "audio": "bbc/easy-2024-12-06.mp3",
+        "words": "bbc/easy-2024-12-06.json"
+      }
+    },
+    {
+      "track": "easy-2024-12-13",
+      "series": "Real Easy English",
+      "date": "2024-12-13",
+      "title": "Talking about TV shows",
+      "duration": 354.408,
+      "paths": {
+        "audio": "bbc/easy-2024-12-13.mp3",
+        "words": "bbc/easy-2024-12-13.json"
+      }
+    },
+    {
+      "track": "easy-2024-12-20",
+      "series": "Real Easy English",
+      "date": "2024-12-20",
+      "title": "Talking about traditions",
+      "duration": 333.84,
+      "paths": {
+        "audio": "bbc/easy-2024-12-20.mp3",
+        "words": "bbc/easy-2024-12-20.json"
+      }
+    },
+    {
+      "track": "easy-2025-01-10",
+      "series": "Real Easy English",
+      "date": "2025-01-10",
+      "title": "Talking about food shopping",
+      "duration": 340.392,
+      "paths": {
+        "audio": "bbc/easy-2025-01-10.mp3",
+        "words": "bbc/easy-2025-01-10.json"
+      }
+    },
+    {
+      "track": "easy-2025-01-17",
+      "series": "Real Easy English",
+      "date": "2025-01-17",
+      "title": "Talking about your house",
+      "duration": 364.248,
+      "paths": {
+        "audio": "bbc/easy-2025-01-17.mp3",
+        "words": "bbc/easy-2025-01-17.json"
+      }
+    },
+    {
+      "track": "easy-2025-01-24",
+      "series": "Real Easy English",
+      "date": "2025-01-24",
+      "title": "Talking about communication",
+      "duration": 340.152,
+      "paths": {
+        "audio": "bbc/easy-2025-01-24.mp3",
+        "words": "bbc/easy-2025-01-24.json"
+      }
+    },
+    {
+      "track": "easy-2025-01-31",
+      "series": "Real Easy English",
+      "date": "2025-01-31",
+      "title": "Talking about wishes",
+      "duration": 324.144,
+      "paths": {
+        "audio": "bbc/easy-2025-01-31.mp3",
+        "words": "bbc/easy-2025-01-31.json"
+      }
+    },
+    {
+      "track": "easy-2025-02-07",
+      "series": "Real Easy English",
+      "date": "2025-02-07",
+      "title": "Talking about nature",
+      "duration": 258.12,
+      "paths": {
+        "audio": "bbc/easy-2025-02-07.mp3",
+        "words": "bbc/easy-2025-02-07.json"
+      }
+    },
+    {
+      "track": "easy-2025-02-14",
+      "series": "Real Easy English",
+      "date": "2025-02-14",
+      "title": "Talking about relationships",
+      "duration": 318.192,
+      "paths": {
+        "audio": "bbc/easy-2025-02-14.mp3",
+        "words": "bbc/easy-2025-02-14.json"
+      }
+    },
+    {
+      "track": "easy-2025-02-21",
+      "series": "Real Easy English",
+      "date": "2025-02-21",
+      "title": "Talking about money",
+      "duration": 354.912,
+      "paths": {
+        "audio": "bbc/easy-2025-02-21.mp3",
+        "words": "bbc/easy-2025-02-21.json"
+      }
+    },
+    {
+      "track": "easy-2025-02-28",
+      "series": "Real Easy English",
+      "date": "2025-02-28",
+      "title": "Talking about mornings",
+      "duration": 404.924082,
+      "paths": {
+        "audio": "bbc/easy-2025-02-28.mp3",
+        "words": "bbc/easy-2025-02-28.json"
+      }
+    },
+    {
+      "track": "easy-2025-03-07",
+      "series": "Real Easy English",
+      "date": "2025-03-07",
+      "title": "Talking about evenings",
+      "duration": 354.48,
+      "paths": {
+        "audio": "bbc/easy-2025-03-07.mp3",
+        "words": "bbc/easy-2025-03-07.json"
+      }
+    },
+    {
+      "track": "easy-2025-03-14",
+      "series": "Real Easy English",
+      "date": "2025-03-14",
+      "title": "Talking about tastes",
+      "duration": 363.504,
+      "paths": {
+        "audio": "bbc/easy-2025-03-14.mp3",
+        "words": "bbc/easy-2025-03-14.json"
+      }
+    },
+    {
+      "track": "easy-2025-03-28",
+      "series": "Real Easy English",
+      "date": "2025-03-28",
+      "title": "Talking about teachers",
+      "duration": 322.464,
+      "paths": {
+        "audio": "bbc/easy-2025-03-28.mp3",
+        "words": "bbc/easy-2025-03-28.json"
+      }
+    },
+    {
+      "track": "easy-2025-04-04",
+      "series": "Real Easy English",
+      "date": "2025-04-04",
+      "title": "Talking about the office",
+      "duration": 321.96,
+      "paths": {
+        "audio": "bbc/easy-2025-04-04.mp3",
+        "words": "bbc/easy-2025-04-04.json"
+      }
+    },
+    {
+      "track": "easy-2025-04-11",
+      "series": "Real Easy English",
+      "date": "2025-04-11",
+      "title": "Talking about games",
+      "duration": 342.0,
+      "paths": {
+        "audio": "bbc/easy-2025-04-11.mp3",
+        "words": "bbc/easy-2025-04-11.json"
+      }
+    },
+    {
+      "track": "easy-2025-04-18",
+      "series": "Real Easy English",
+      "date": "2025-04-18",
+      "title": "Talking about visiting places",
+      "duration": 299.206531,
+      "paths": {
+        "audio": "bbc/easy-2025-04-18.mp3",
+        "words": "bbc/easy-2025-04-18.json"
       }
     },
     {
