@@ -677,7 +677,7 @@ const search = document.querySelector('#search');
 const mark = document.querySelector('#mark');
 const listened = new Set(JSON.parse(localStorage.getItem('english-listened') || '[]'));
 const ielts = '剑桥雅思';
-const sources = ['Real Easy English', '6 Minute English'];
+const sources = ['Real Easy English', '6 Minute English', 'Witness History'];
 
 function normalize(value) {
   return value.toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]/g, '');
@@ -820,7 +820,7 @@ els.audio.addEventListener('loadedmetadata', () => {
   }
 });
 
-els.audio.addEventListener('timeupdate', () => {
+function syncTranscript() {
   // A timeupdate queued before the seek must not move focus back to the old sentence.
   if (!state.cues.length || state.isInLoopPause || state.gapTimer !== null || els.audio.seeking) return;
   const t = els.audio.currentTime;
@@ -847,6 +847,24 @@ els.audio.addEventListener('timeupdate', () => {
   }
   const wordIdx = findWordIndex(state.cues[cueIdx].words, t);
   setActiveHighlight(cueIdx, wordIdx, true);
+}
+
+// Native timeupdate can skip short spoken words. Always sample the media clock.
+let highlightFrame = 0;
+function followSpeech() {
+  highlightFrame = 0;
+  if (els.audio.paused || els.audio.ended || !state.cues.length) return;
+  syncTranscript();
+  if (!els.audio.paused) highlightFrame = requestAnimationFrame(followSpeech);
+}
+els.audio.addEventListener('timeupdate', syncTranscript);
+els.audio.addEventListener('seeked', syncTranscript);
+els.audio.addEventListener('playing', () => {
+  if (!highlightFrame && state.cues.some(c => c.words.length)) followSpeech();
+});
+els.audio.addEventListener('pause', () => {
+  cancelAnimationFrame(highlightFrame);
+  highlightFrame = 0;
 });
 
 els.audio.addEventListener('play', () => {

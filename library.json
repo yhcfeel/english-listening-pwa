@@ -343,6 +343,66 @@
         "audio": "bbc/six-2023-02-02.mp3",
         "words": "bbc/six-2023-02-02.json"
       }
+    },
+    {
+      "track": "witness-p0fyx3rx",
+      "title": "Creating the first emoji",
+      "series": "Witness History",
+      "date": "2023-07-14",
+      "link": "https://www.bbc.co.uk/programmes/w3ct4x7k",
+      "duration": 639.0844375,
+      "paths": {
+        "audio": "bbc/witness-p0fyx3rx.mp3",
+        "words": "bbc/witness-p0fyx3rx.json"
+      }
+    },
+    {
+      "track": "witness-p0gnhyn2",
+      "title": "The invention of bubble tea",
+      "series": "Witness History",
+      "date": "2023-11-21",
+      "link": "https://www.bbc.co.uk/programmes/w3ct4xh3",
+      "duration": 715.419875,
+      "paths": {
+        "audio": "bbc/witness-p0gnhyn2.mp3",
+        "words": "bbc/witness-p0gnhyn2.json"
+      }
+    },
+    {
+      "track": "witness-p0ksswct",
+      "title": "The invention of GPS",
+      "series": "Witness History",
+      "date": "2025-03-10",
+      "link": "https://www.bbc.co.uk/programmes/w3ct5yj8",
+      "duration": 710.847875,
+      "paths": {
+        "audio": "bbc/witness-p0ksswct.mp3",
+        "words": "bbc/witness-p0ksswct.json"
+      }
+    },
+    {
+      "track": "witness-p0l4zn7c",
+      "title": "The creation of YouTube",
+      "series": "Witness History",
+      "date": "2025-04-22",
+      "link": "https://www.bbc.co.uk/programmes/w3ct74mh",
+      "duration": 722.247875,
+      "paths": {
+        "audio": "bbc/witness-p0l4zn7c.mp3",
+        "words": "bbc/witness-p0l4zn7c.json"
+      }
+    },
+    {
+      "track": "witness-p0pd0hbx",
+      "title": "The first Rubik's Cube world champion",
+      "series": "Witness History",
+      "date": "2026-10-03",
+      "link": "https://www.bbc.co.uk/programmes/p0pd0h31",
+      "duration": 782.6808125,
+      "paths": {
+        "audio": "bbc/witness-p0pd0hbx.mp3",
+        "words": "bbc/witness-p0pd0hbx.json"
+      }
     }
   ]
 ]
