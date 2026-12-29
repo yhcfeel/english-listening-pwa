@@ -677,7 +677,7 @@ const search = document.querySelector('#search');
 const mark = document.querySelector('#mark');
 const listened = new Set(JSON.parse(localStorage.getItem('english-listened') || '[]'));
 const ielts = '剑桥雅思';
-const sources = ['Real Easy English', '6 Minute English', 'Witness History'];
+const sources = [ielts + ' Section 2', ielts + ' Section 3', '6 Minute English', 'Witness History'];
 
 function normalize(value) {
   return value.toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]/g, '');
@@ -744,7 +744,7 @@ function selectSeries(value) {
   for (const item of state.trackByKey.values()) {
     if (value === item.series) groups.add(item.group);
   }
-  group.replaceChildren(new Option(value === ielts ? '全部册数' : value ? '全部年份' : '年份 / 册数', ''));
+  group.replaceChildren(new Option(value.startsWith(ielts) ? '全部册数' : value ? '全部年份' : '年份 / 册数', ''));
   group.disabled = !value;
   for (const key of groups) group.add(new Option(key, key));
   showResults();
@@ -763,8 +763,8 @@ function renderCatalog(catalog, episodes) {
     for (const test of book.tests) {
       const heading = book.title + ' · ' + test.title;
       for (const sec of test.sections) {
-        items.push({ ...sec, series: ielts, group: book.title, heading,
-          label: sec.title, context: sec.track, title: heading + ' · ' + sec.title });
+        items.push({ ...sec, series: ielts + " Section " + sec.section, group: book.title, heading,
+          label: test.title + " · " + sec.title, context: heading, title: heading + ' · ' + sec.title });
       }
     }
   }
@@ -776,7 +776,7 @@ function renderCatalog(catalog, episodes) {
     series.add(new Option(source,source));
     const choice = document.createElement('button');
     const count = document.createElement('span');
-    count.textContent = items.filter(item => item.series === source).length + (source === ielts ? ' 段' : ' 期');
+    count.textContent = items.filter(item => item.series === source).length + (source.startsWith(ielts) ? ' 段' : ' 期');
     choice.textContent = source;
     choice.append(count);
     choice.onclick = () => {
@@ -983,7 +983,7 @@ async function init() {
     const response = await fetch('./library.json');
     const [catalog, episodes] = await response.json();
     const cached = new Set(await lessons('getAllKeys').catch(() => []));
-    for (const episode of episodes) {
+    for (const episode of [...episodes, ...catalog.books.flatMap(b => b.tests.flatMap(t => t.sections))]) {
       if (cached.has(episode.track)) installed.add(episode.track);
     }
     progress.textContent = `本机已缓存 ${installed.size} 期`;
