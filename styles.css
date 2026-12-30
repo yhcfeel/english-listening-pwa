@@ -757,3 +757,9 @@ kbd {
   .transcript-list.is-blur-all .cue-item:hover .cue-content {filter:blur(6px);}
   .transcript-list.is-blur-all .cue-item:active .cue-content {filter:none;}
 }
+
+#zhToggle[hidden], .hide-zh .cue-zh { display: none; }
+@media (max-width: 600px) {
+  .topbar-right { gap: 5px; }
+  .topbar-right .ctrl-btn { padding-inline: 7px; white-space: nowrap; }
+}

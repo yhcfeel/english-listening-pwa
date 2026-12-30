@@ -1,3 +1,4 @@
+import ieltsZh from './ielts-zh.js';
 import { lessons } from './storage.js';
 const mobile = matchMedia('(max-width:980px)');
 const progress = document.querySelector('#progress');
@@ -574,6 +575,21 @@ function setControlsEnabled(enabled) {
   els.progressSlider.disabled = !enabled;
 }
 
+const zhToggle = document.getElementById('zhToggle');
+let showZh = localStorage.getItem('ielts-show-zh') !== 'off';
+function syncZh() {
+  zhToggle.setAttribute('aria-pressed', String(showZh));
+  zhToggle.title = showZh ? '隐藏中文翻译' : '显示中文翻译';
+  els.transcriptList.classList.toggle('hide-zh', !zhToggle.hidden && !showZh);
+}
+zhToggle.addEventListener('click', () => {
+  showZh = !showZh;
+  syncZh();
+  localStorage.setItem('ielts-show-zh', showZh ? 'on' : 'off');
+  const active = els.transcriptList.querySelector('.cue-item.is-active');
+  if (active) scrollToCue(active);
+});
+
 async function loadTrack(trackKey) {
   const meta = state.trackByKey.get(trackKey);
   if (!meta) return;
@@ -582,6 +598,8 @@ async function loadTrack(trackKey) {
   const mySeq = ++state.loadSeq;
   teardownTrackState();
   state.currentTrack = meta;
+  zhToggle.hidden = true;
+  syncZh();
 
   updateSelection();
   els.trackTitle.textContent = meta.title;
@@ -624,9 +642,14 @@ async function loadTrack(trackKey) {
 
     const {words: wordsDoc, subtitles: subs = [], translations = []} = record.docs;
     audioURL = URL.createObjectURL(new Blob([record.audio], {type:'audio/mpeg'}));
+    // Keep translations independent of audio cached by older app versions.
+    const lines = ieltsZh[meta.paths.words];
+    const paired = lines?.length === wordsDoc.cues.length ? lines : null;
+    zhToggle.hidden = !paired;
+    syncZh();
     const zh = new Map(translations.map(row => [row.id, row.text]));
     const cues = wordsDoc.cues.map((cue, i) => ({
-      ...cue, text: subs[i]?.text ?? cue.text, zh: zh.get(cue.id) ?? '',
+      ...cue, text: subs[i]?.text ?? cue.text, zh: paired?.[i] ?? zh.get(cue.id) ?? '',
     }));
 
     state.cues = cues;

@@ -1,6 +1,6 @@
 const prefix = 'listening:' + self.registration.scope;
-const version = prefix + ':6';
-const files = ['./','./index.html','./app.js','./storage.js','./styles.css','./manifest.webmanifest','./library.json','./icons/180.png','./icons/192.png','./icons/512.png'];
+const version = prefix + ':7';
+const files = ['./','./index.html','./app.js','./ielts-zh.js','./storage.js','./styles.css','./manifest.webmanifest','./library.json','./icons/180.png','./icons/192.png','./icons/512.png'];
 self.addEventListener('install', event => event.waitUntil(
   caches.open(version).then(cache => cache.addAll(files))
 ));
